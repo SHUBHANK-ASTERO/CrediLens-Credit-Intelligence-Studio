@@ -35,7 +35,7 @@ st.set_page_config(
 st.markdown(f"""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
-:root { --cyan:#13baf2; --blue:#1675f8; }
+:root {{ --cyan:#13baf2; --blue:#1675f8; }}
 html, body, [class*="css"] { font-family:'DM Sans',sans-serif; }
 .stApp {
   background:
