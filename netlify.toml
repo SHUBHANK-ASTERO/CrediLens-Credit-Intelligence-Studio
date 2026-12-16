@@ -1,0 +1,10 @@
+# The Streamlit app (app.py) cannot run on Netlify, so the site is served
+# as a static web version from the `public` folder.
+[build]
+  publish = "public"
+  command = ""
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

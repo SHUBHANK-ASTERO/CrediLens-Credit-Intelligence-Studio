@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrediLens | Credit Scoring Prediction</title>
+<meta name="description" content="CrediLens — estimate creditworthiness with a machine learning model trained on synthetic data.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;font-family:'DM Sans',sans-serif;color:#f5f8ff}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(1200px 600px at 85% 10%,rgba(116,69,247,.22),transparent 60%),
+    radial-gradient(900px 500px at 20% 90%,rgba(19,186,242,.16),transparent 60%),
+    linear-gradient(135deg,#020a1f,#04163a 55%,#030c26);
+  background-attachment:fixed;
+}
+.layout{display:flex;min-height:100vh}
+aside{
+  width:250px;flex-shrink:0;padding:20px 16px;
+  background:linear-gradient(180deg,rgba(3,12,39,.98),rgba(4,19,55,.97));
+  border-right:1px solid rgba(63,139,255,.32);
+}
+.logo-wrap{text-align:center;padding:12px 0 23px}
+.logo-icon{width:76px;height:76px;margin:0 auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:43px;color:#19d2fa;background:linear-gradient(145deg,#08295a,#071632);border:2px solid #168cf7;box-shadow:0 0 25px rgba(13,132,255,.45)}
+.logo-title{font-family:Manrope,sans-serif;font-weight:800;font-size:29px}
+.logo-title span{color:#13baf2}
+.logo-caption{color:#b6c9e9;font-size:12px;margin-top:2px}
+nav button{display:block;width:100%;text-align:left;background:none;border:0;color:#e9f1ff;padding:11px 12px;border-radius:11px;font:600 15px 'DM Sans',sans-serif;cursor:pointer;margin-bottom:4px}
+nav button:hover{background:rgba(27,111,255,.22)}
+nav button[aria-current="page"]{background:rgba(27,111,255,.35)}
+.side-quote{color:#c6d8f6;text-align:center;font-size:12px;line-height:1.7;margin-top:35px}
+.side-line{width:50px;height:2px;background:#167cff;margin:17px auto}
+main{flex:1;min-width:0;padding:1.25rem 1.65rem 1rem;max-width:1800px}
+.hero{background:linear-gradient(100deg,rgba(4,14,39,.88),rgba(5,22,54,.70),rgba(4,17,44,.38));border:1px solid rgba(67,141,255,.19);border-radius:17px;padding:20px 24px;margin-bottom:16px}
+.hero h1{font-family:Manrope,sans-serif;font-size:clamp(25px,2.5vw,38px);font-weight:800;margin:0 0 7px}
+.hero h1 span{color:#17bdf3}
+.hero p{color:#d3e1f7;margin:0;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat-card{min-height:102px;border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:14px;background:linear-gradient(130deg,rgba(9,34,75,.94),rgba(9,22,51,.91));border:1px solid rgba(78,143,255,.27)}
+.stat-icon{min-width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:27px}
+.stat-kicker{color:#b7c9e8;font-size:12px}
+.stat-value{font-family:Manrope,sans-serif;font-weight:800;font-size:23px;line-height:1.2;margin:2px 0}
+.stat-foot{color:#b4c5e1;font-size:11px}
+.cols{display:grid;grid-template-columns:1.48fr 1.02fr;gap:16px;margin-top:14px}
+.panel{background:linear-gradient(145deg,rgba(12,26,59,.96),rgba(11,23,52,.95));border:1px solid rgba(92,145,235,.28);border-radius:18px;padding:20px 21px}
+.panel-heading{display:flex;align-items:center;gap:11px}
+.panel-symbol{color:#11baf2;font-size:27px}
+.panel-title{font-family:Manrope,sans-serif;font-size:20px;font-weight:800}
+.panel-sub{color:#c1d0e8;font-size:12px;margin:2px 0 17px 38px}
+.form-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 12px}
+label{display:block;color:#edf4ff;font-size:12px;font-weight:600;margin-bottom:6px}
+input,select{width:100%;background:rgba(25,40,78,.96);color:#f7faff;border:1px solid rgba(126,157,219,.28);border-radius:9px;min-height:42px;padding:0 12px;font:500 14px 'DM Sans',sans-serif}
+input:focus,select:focus{outline:2px solid #13baf2;outline-offset:1px}
+.btn{width:100%;margin-top:18px;background:linear-gradient(100deg,#078ff0,#3159f5 58%,#8041f5);color:#fff;border:0;border-radius:10px;font:800 15px 'DM Sans',sans-serif;min-height:47px;cursor:pointer;box-shadow:0 6px 18px rgba(31,104,255,.28)}
+.btn:hover{filter:brightness(1.1)}
+.result-panel{background:linear-gradient(145deg,rgba(5,43,49,.97),rgba(6,31,48,.96));border:1px solid rgba(37,222,166,.46);border-radius:18px;padding:20px 21px}
+.result-heading{display:flex;align-items:center;gap:10px;font-family:Manrope,sans-serif;font-size:20px;font-weight:800}
+.result-sub{color:#b8d9d5;font-size:12px;margin:3px 0 2px 34px}
+.gauge{display:block;width:100%;max-width:340px;margin:8px auto 0}
+.status{text-align:center;font-size:20px;font-weight:800;margin-top:-4px}
+.result-note{background:rgba(5,112,79,.22);border:1px solid rgba(43,230,162,.40);border-radius:12px;padding:12px 13px;color:#edfff8;font-size:12px;margin-top:10px}
+.feature-strip{display:flex;justify-content:space-around;gap:12px;flex-wrap:wrap;background:rgba(4,15,40,.62);border-radius:13px;padding:13px 8px;margin-top:16px;border-top:1px solid rgba(108,150,222,.20)}
+.feature{display:flex;align-items:center;gap:9px;color:#18baf1;font-size:23px}
+.feature b{display:block;color:#fff;font-size:12px}
+.feature small{display:block;color:#c0cfe7;font-size:10px}
+.footer{color:#d0ddf3;text-align:center;font-size:10px;padding:12px 5px 3px;border-top:1px solid rgba(120,158,221,.22);margin-top:10px}
+.disclaimer{text-align:center;color:#9eb5d9;font-size:10px;padding:9px 0 0}
+.info{background:rgba(28,131,225,.18);border:1px solid rgba(28,131,225,.4);border-radius:11px;padding:14px 16px;color:#cfe6ff;font-size:14px;margin-top:16px}
+.cm{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;max-width:520px;margin:16px auto 6px;font-size:13px}
+.cm div{padding:12px;text-align:center;border-radius:8px}
+.cm .h{color:#b7c9e8;font-weight:600}
+.cm .c{font:800 24px Manrope,sans-serif}
+.caption{color:#9eb5d9;font-size:12px;margin-top:12px}
+[hidden]{display:none!important}
+@media (max-width:1100px){.stats{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}}
+@media (max-width:760px){
+  .layout{flex-direction:column}
+  aside{width:auto;border-right:0;border-bottom:1px solid rgba(63,139,255,.32)}
+  .logo-wrap{padding:4px 0 12px}
+  nav{display:flex;gap:6px}nav button{text-align:center;font-size:14px}
+  .side-quote,.side-line{display:none}
+  main{padding:1rem}
+  .form-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:480px){.stats,.form-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="layout">
+  <aside>
+    <div class="logo-wrap">
+      <div class="logo-icon">↗</div>
+      <div class="logo-title">Credi<span>Lens</span></div>
+      <div class="logo-caption">Credit Intelligence Studio</div>
+    </div>
+    <nav>
+      <button data-page="home" aria-current="page">⌂&nbsp; Home</button>
+      <button data-page="about">ⓘ&nbsp; About</button>
+      <button data-page="insights">▥&nbsp; Insights</button>
+    </nav>
+    <div class="side-quote">“Smarter Decisions.<br>A Stronger Financial Future.”</div>
+    <div class="side-line"></div>
+  </aside>
+
+  <main>
+    <!-- HOME -->
+    <section id="page-home">
+      <div class="hero">
+        <h1>Credit Scoring <span>Prediction</span></h1>
+        <p>Check your creditworthiness with the power of Machine Learning</p>
+      </div>
+      <div class="stats">
+        <div class="stat-card"><div class="stat-icon" style="color:#17c5ff;background:rgba(0,139,255,.19)">♟</div><div><div class="stat-kicker">Sample Applicants</div><div class="stat-value">1,500+</div><div class="stat-foot">Synthetic demo records</div></div></div>
+        <div class="stat-card"><div class="stat-icon" style="color:#35e8a6;background:rgba(0,213,145,.17)">✓</div><div><div class="stat-kicker">Model Accuracy</div><div class="stat-value" id="acc-value">—</div><div class="stat-foot" id="acc-model">—</div></div></div>
+        <div class="stat-card"><div class="stat-icon" style="color:#b18aff;background:rgba(122,69,255,.20)">ϟ</div><div><div class="stat-kicker">Quick Result</div><div class="stat-value">In Seconds</div><div class="stat-foot">Instant model estimate</div></div></div>
+        <div class="stat-card"><div class="stat-icon" style="color:#ffc04a;background:rgba(255,166,34,.18)">▥</div><div><div class="stat-kicker">Your Next Step</div><div class="stat-value">Build a</div><div class="stat-foot">Better Credit Future</div></div></div>
+      </div>
+
+      <div class="cols">
+        <div class="panel">
+          <div class="panel-heading"><span class="panel-symbol">♟</span><span class="panel-title">Applicant Details</span></div>
+          <div class="panel-sub">Enter the following information to check your credit score</div>
+          <form id="credit-form" novalidate>
+            <div class="form-grid">
+              <div><label for="annual_income">Annual Income (₹)</label><input id="annual_income" type="number" min="0" max="100000000" step="10000" value="500000" required></div>
+              <div><label for="existing_debt">Total Debts (₹)</label><input id="existing_debt" type="number" min="0" max="100000000" step="5000" value="100000" required></div>
+              <div><label for="payment_history">Payment History</label><select id="payment_history"><option>Good</option><option>Average</option><option>Poor</option></select></div>
+              <div><label for="loan_amount">Loan Amount (₹)</label><input id="loan_amount" type="number" min="0" max="100000000" step="10000" value="200000" required></div>
+              <div><label for="previous_defaults">Previous Defaults</label><select id="previous_defaults"><option>No</option><option>Yes</option></select></div>
+              <div><label for="credit_history_years">Credit Age (Years)</label><input id="credit_history_years" type="number" min="0" max="60" step="0.5" value="5" required></div>
+            </div>
+            <button class="btn" type="submit">🚀&nbsp; Predict My Credit Score</button>
+          </form>
+        </div>
+
+        <div class="result-panel" aria-live="polite">
+          <div class="result-heading"><span style="color:#27e6a4;font-size:25px">✦</span> Your Credit Result</div>
+          <div class="result-sub">Your estimated creditworthiness</div>
+          <svg class="gauge" id="gauge" viewBox="0 0 300 175" role="img" aria-label="Credit score gauge"></svg>
+          <div class="status" id="status" style="color:#b9d0e7;font-size:13px;font-weight:500">Your result will appear here</div>
+          <div class="result-note" id="note">✓ &nbsp; Complete the applicant details and select <b>Predict My Credit Score</b>.</div>
+        </div>
+      </div>
+
+      <div class="feature-strip">
+        <div class="feature">♢ <span><b>Secure &amp; Reliable</b><small>Runs in your browser</small></span></div>
+        <div class="feature">♧ <span><b>Powered by ML</b><small>Smart predictions</small></span></div>
+        <div class="feature">◉ <span><b>Fast Results</b><small>Instant estimate</small></span></div>
+        <div class="feature">♧ <span><b>Better Tomorrow</b><small>Plan finances wisely</small></span></div>
+      </div>
+      <div class="footer">© 2026 CrediLens &nbsp; | &nbsp; Credit Scoring with Machine Learning</div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="page-about" hidden>
+      <div class="hero"><h1>About <span>CrediLens</span></h1>
+        <p>A simple creditworthiness estimation experience powered by supervised machine learning.</p></div>
+      <div class="panel">
+        <div class="panel-title">Smarter Decisions. A Stronger Financial Future.</div>
+        <p style="color:#d1def2;line-height:1.8">CrediLens is a student machine-learning project that estimates a sample applicant's creditworthiness from financial information such as annual income, existing debt, loan amount, payment history, previous defaults and credit history length.</p>
+        <p style="color:#d1def2;line-height:1.8">The prediction is generated by a classification pipeline trained on a synthetic educational dataset. It is not connected to a bank or credit bureau. On this site the trained model runs directly in your browser, so the details you enter are never sent anywhere.</p>
+      </div>
+      <div class="info">For demonstration only. Do not enter real sensitive financial or identity information. This output is not an official credit score, loan approval, or rejection.</div>
+    </section>
+
+    <!-- INSIGHTS -->
+    <section id="page-insights" hidden>
+      <div class="hero"><h1>Model <span>Insights</span></h1>
+        <p>Performance information from the trained model evaluation.</p></div>
+      <div class="stats" id="metric-cards"></div>
+      <div class="panel" style="margin-top:16px">
+        <div class="panel-title">Prediction summary</div>
+        <div class="cm" id="cm"></div>
+      </div>
+      <div class="caption">Metrics are measured on a held-out test split of the synthetic learning dataset.</div>
+    </section>
+
+    <div class="disclaimer">CrediLens is an educational prototype using synthetic data — not a financial institution or credit bureau.</div>
+  </main>
+</div>
+
+<script>
+// Parameters exported from credit_scoring_model.joblib
+// (median imputer -> standard scaler -> logistic regression).
+const MODEL = {
+  features: ["annual_income","existing_debt","missed_payments","loan_amount","previous_defaults","credit_history_years"],
+  mean:  [123603.69916666667, 79016.04833333334, 1.0241666666666667, 186395.9575, 0.12416666666666666, 6.089416666666666],
+  scale: [17647.901035826686, 59923.942003379, 1.0240032416398344, 116359.1909745739, 0.32977159604119266, 3.7608261051337584],
+  median:[120000.0, 61112.5, 1.0, 158015.5, 0.0, 5.8],
+  coef:  [0.16630747447322486, -1.4875415988395282, -0.1113988696373901, -0.17744409954734752, -0.6662847258351553, 0.3550443577250137],
+  intercept: -0.23547880763156862
+};
+
+// From metrics.json
+const METRICS = {
+  selected_model: "Logistic Regression",
+  results: {
+    "Logistic Regression": { accuracy:0.6967, precision:0.6424, recall:0.7681, f1_score:0.6997, roc_auc:0.7776, confusion_matrix:[[103,59],[32,106]] },
+    "Random Forest": { accuracy:0.68, precision:0.625, recall:0.7609, f1_score:0.6863, roc_auc:0.7635, confusion_matrix:[[99,63],[33,105]] }
+  }
+};
+
+function predict(row){
+  let z = MODEL.intercept;
+  MODEL.features.forEach((f,i)=>{
+    let v = Number(row[f]);
+    if (!Number.isFinite(v)) v = MODEL.median[i];
+    z += MODEL.coef[i] * (v - MODEL.mean[i]) / MODEL.scale[i];
+  });
+  return 100 / (1 + Math.exp(-z));
+}
+
+// ----- Gauge -----
+const CX=150, CY=150, R=115;
+function pt(p, r=R){ const a=Math.PI*(1-p/100); return [CX+r*Math.cos(a), CY-r*Math.sin(a)]; }
+function arc(p0,p1,r=R){ const [x0,y0]=pt(p0,r),[x1,y1]=pt(p1,r); return `M${x0.toFixed(2)} ${y0.toFixed(2)} A${r} ${r} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`; }
+function drawGauge(score){
+  const steps=[[0,30,"#ed354f"],[30,50,"#ff843b"],[50,70,"#ffc52f"],[70,85,"#a9dc31"],[85,100,"#19d68a"]];
+  let s = steps.map(([a,b,c])=>`<path d="${arc(a,b)}" stroke="${c}" stroke-width="34" fill="none"/>`).join("");
+  if (score != null){
+    const v=Math.max(0.01,Math.min(100,score));
+    s += `<path d="${arc(0,v)}" stroke="${score>=50?"#20d9c2":"#ffbd4a"}" stroke-width="12" fill="none" stroke-linecap="butt"/>`;
+    s += `<text x="${CX}" y="${CY-8}" text-anchor="middle" fill="#fff" font-family="Manrope" font-weight="800" font-size="40">${score.toFixed(1)}%</text>`;
+  }
+  document.getElementById("gauge").innerHTML = s;
+}
+drawGauge(null);
+
+// ----- Form -----
+document.getElementById("credit-form").addEventListener("submit", e=>{
+  e.preventDefault();
+  const num = id => Math.max(0, Number(document.getElementById(id).value) || 0);
+  const missedMap = {Good:0, Average:1, Poor:3};
+  const score = predict({
+    annual_income: num("annual_income"),
+    existing_debt: num("existing_debt"),
+    missed_payments: missedMap[document.getElementById("payment_history").value],
+    loan_amount: num("loan_amount"),
+    previous_defaults: document.getElementById("previous_defaults").value === "Yes" ? 1 : 0,
+    credit_history_years: num("credit_history_years")
+  });
+  let status,label,note,color;
+  if (score>=80){status="Excellent";label="✓";note="You are a low predicted credit risk. Your entered details indicate a strong profile.";color="#35e8a6";}
+  else if (score>=65){status="Very Good";label="✓";note="Your estimated profile looks positive. Continue maintaining timely repayments.";color="#8ee66c";}
+  else if (score>=50){status="Good";label="✓";note="Your profile is around the positive range. Consistent repayments may help.";color="#ffd05a";}
+  else {status="Needs Attention";label="!";note="Some details may indicate higher predicted risk. Review debts and repayment history.";color="#ff9b68";}
+  drawGauge(score);
+  const st=document.getElementById("status");
+  st.textContent=status; st.style.cssText=`color:${color}`;
+  document.getElementById("note").innerHTML=`<b>${label} &nbsp; ${status} credit profile</b><br>${note}`;
+});
+
+// ----- Stats & insights -----
+const sel = METRICS.selected_model, vals = METRICS.results[sel];
+document.getElementById("acc-value").textContent = (vals.accuracy*100).toFixed(1)+"%";
+document.getElementById("acc-model").textContent = sel;
+document.getElementById("metric-cards").innerHTML = [["accuracy","Accuracy"],["precision","Precision"],["recall","Recall"],["f1_score","F1-score"]]
+  .map(([k,l])=>`<div class="stat-card"><div class="stat-icon" style="color:#20c8ff;background:rgba(0,139,255,.17)">✦</div><div><div class="stat-kicker">${l}</div><div class="stat-value">${(vals[k]*100).toFixed(1)}%</div><div class="stat-foot">${sel}</div></div></div>`).join("");
+const cm = vals.confusion_matrix, max = Math.max(...cm.flat());
+const cell = v => `<div class="c" style="background:rgba(22,117,248,${(0.15+0.7*v/max).toFixed(2)})">${v}</div>`;
+const labels=["Higher risk","Creditworthy"];
+document.getElementById("cm").innerHTML =
+  `<div></div><div class="h">Predicted: ${labels[0]}</div><div class="h">Predicted: ${labels[1]}</div>` +
+  cm.map((r,i)=>`<div class="h" style="text-align:right">Actual: ${labels[i]}</div>${cell(r[0])}${cell(r[1])}`).join("");
+
+// ----- Navigation -----
+const pages=["home","about","insights"];
+function show(p){
+  if(!pages.includes(p)) p="home";
+  pages.forEach(x=>document.getElementById("page-"+x).hidden = x!==p);
+  document.querySelectorAll("nav button").forEach(b=>{
+    if (b.dataset.page===p) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current");
+  });
+}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{ location.hash=b.dataset.page; }));
+addEventListener("hashchange",()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+</script>
+</body>
+</html>
