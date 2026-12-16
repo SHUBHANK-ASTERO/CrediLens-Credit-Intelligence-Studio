@@ -10,8 +10,8 @@ Open this project folder in VS Code, then run these commands in the terminal:
 pip install -r requirements.txt
 python train_model.py
 python -m streamlit run app.py
-for live demo:https://credilens-credit-intelligence-studio.netlify.app/
 ```
+https://credilens-credit-intelligence-studio.netlify.app/
 
 The app opens in your browser. Its Home screen follows the supplied CrediLens UI reference: dark fintech styling, left navigation, four information cards, six-field applicant form, and a credit-result gauge.
 
