@@ -36,7 +36,7 @@ st.markdown(f"""
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap');
 :root {{ --cyan:#13baf2; --blue:#1675f8; }}
-html, body, [class*="css"] { font-family:'DM Sans',sans-serif; }
+html, body, [class*="css"] {{ font-family:'DM Sans',sans-serif; }}
 .stApp {
   background:
     linear-gradient(90deg,rgba(2,9,29,.83),rgba(2,10,31,.68)),
